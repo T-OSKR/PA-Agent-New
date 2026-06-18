@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-width: 240px;
+}
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* Focus ring */
+*:focus-visible {
+  @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+}
+
+/* Article reading typography */
+.article-body {
+  @apply prose prose-gray max-w-none;
+  font-family: Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+/* Highlight text */
+mark.pa-highlight {
+  @apply bg-yellow-200 rounded px-0.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-gray-400; }

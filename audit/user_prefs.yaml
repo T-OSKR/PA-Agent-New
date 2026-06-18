@@ -1,0 +1,29 @@
+# PA-Agent user preferences
+# Edited manually anytime. Reporter merges learned signals every 30 days.
+# Entries marked "# learned" were written by the reporter — safe to delete or override.
+
+user_preferences:
+  tends_to_skip:
+    - "beginner tutorials"
+    - "press releases"
+    - "listicles"
+
+  tends_to_save_twice:
+    - "long-form research papers"
+    - "technical deep dives"
+
+  high_value_sources:
+    - "simonwillison.net"
+    - "phrack.org"
+
+  low_value_sources: []
+
+  category_bias:
+    hacking_ai_crossover: "prefer hacking as primary"
+
+# Metadata written by reporter — do not edit this block manually
+_meta:
+  last_updated: null
+  learned_skip_patterns: []
+  learned_high_value_sources: []
+  learned_low_value_sources: []

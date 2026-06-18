@@ -1,0 +1,54 @@
+name: Digest
+
+on:
+  workflow_run:
+    workflows: ["Reporter"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    # Only run if reporter succeeded (or manual dispatch)
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run digest pipeline
+        env:
+          DISCORD_BOT_TOKEN:            ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_INBOX_CHANNEL_ID:     ${{ secrets.DISCORD_INBOX_CHANNEL_ID }}
+          DISCORD_AI_CHANNEL_ID:        ${{ secrets.DISCORD_AI_CHANNEL_ID }}
+          DISCORD_HACKING_CHANNEL_ID:   ${{ secrets.DISCORD_HACKING_CHANNEL_ID }}
+          DISCORD_ASTROLOGY_CHANNEL_ID: ${{ secrets.DISCORD_ASTROLOGY_CHANNEL_ID }}
+          DISCORD_OTHER_CHANNEL_ID:     ${{ secrets.DISCORD_OTHER_CHANNEL_ID }}
+          DISCORD_DIGEST_CHANNEL_ID:    ${{ secrets.DISCORD_DIGEST_CHANNEL_ID }}
+          DISCORD_REPORTER_CHANNEL_ID:  ${{ secrets.DISCORD_REPORTER_CHANNEL_ID }}
+          DISCORD_FAILED_CHANNEL_ID:    ${{ secrets.DISCORD_FAILED_CHANNEL_ID }}
+          GITHUB_TOKEN:                 ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY:            ${{ github.repository }}
+          LLM_API_KEY:                  ${{ secrets.LLM_API_KEY }}
+          LLM_API_BASE_URL:             ${{ secrets.LLM_API_BASE_URL }}
+          LLM_MODEL:                    ${{ secrets.LLM_MODEL }}
+        run: python -m scripts.digest.run_digest
+
+      - name: Commit updated index (message IDs)
+        run: |
+          git config user.name  "PA-Agent Bot"
+          git config user.email "pa-agent@users.noreply.github.com"
+          git add index/ queue/
+          git diff --cached --quiet || git commit -m "chore: digest run $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push

@@ -1,0 +1,20 @@
+# Reddit polling configuration
+# Edit this file to add subreddits or enable saved post syncing.
+# Changes take effect on the next reddit_poll workflow run.
+
+# Set to true to sync your Reddit saved posts
+saved_posts: false
+
+# Subreddits to monitor
+# mode: hot | new | rising
+# limit: number of posts to check per run (max 100)
+subreddits:
+  - name: MachineLearning
+    mode: hot
+    limit: 25
+  - name: netsec
+    mode: new
+    limit: 25
+  - name: programming
+    mode: hot
+    limit: 15
